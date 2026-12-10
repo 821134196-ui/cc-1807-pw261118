@@ -1,0 +1,26 @@
+# Homogeneous column; zero Dirichlet ends; sine(mode 8) initial value.
+# Exact: T = amp*sin(m*pi*x/L)*exp(-alpha*(m*pi/L)^2*t)
+L = 3.0
+N = 1200
+t_end = 4000.0
+cfl = 0.25
+k1 = 1.4
+rho1 = 1600.0
+cp1 = 900.0
+k2 = 1.4
+rho2 = 1600.0
+cp2 = 900.0
+bc_left = dirichlet
+bc_right = dirichlet
+tb_left = 0.0
+tb_right = 0.0
+init = sine
+init_amp = 1.0
+init_mode = 8
+scheme = fd4
+pulse_q = 0.0
+pulse_t_on = 0.0
+pulse_t_off = 0.0
+frame_every = 1000000
+snap_every = 1000000
+analytic = sine_decay

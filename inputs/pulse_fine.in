@@ -1,0 +1,29 @@
+# Two-layer 1-D soil column, interface at L/3 = 1.0 m.
+# Layer 1 (left, sandy loam): k=1.4 rho=1600 cp=900
+# Layer 2 (right, clay):       k=0.9 rho=1800 cp=1000
+# Left face: rectangular pulse 45 W/m^2 for [0, 43200 s), insulated after.
+# Right face: zero Dirichlet temperature throughout.
+L = 3.0
+N = 1200
+t_end = 86400.0
+cfl = 0.25
+k1 = 1.4
+rho1 = 1600.0
+cp1 = 900.0
+k2 = 0.9
+rho2 = 1800.0
+cp2 = 1000.0
+bc_left = flux
+bc_right = dirichlet
+tb_left = 0.0
+tb_right = 0.0
+init = zero
+init_amp = 0.0
+init_mode = 1
+scheme = fv2
+pulse_q = 45.0
+pulse_t_on = 0.0
+pulse_t_off = 43200.0
+frame_every = 96
+snap_every = 288
+analytic = none
